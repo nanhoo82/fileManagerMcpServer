@@ -23,3 +23,6 @@ build-backend = "hatchling.build"
 
 [project.scripts]
 file-manager-mcp = "server:main"
+
+[tool.hatch.build.targets.wheel]
+include = ["server.py"]
