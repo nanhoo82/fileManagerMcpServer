@@ -1,4 +1,7 @@
 import json
+# 追加内容
+import os
+# 追加内容
 import shutil
 from pathlib import Path
 from typing import List, Dict, Any, Optional
@@ -6,7 +9,22 @@ from datetime import datetime
 
 class FileManager:
     def __init__(self):
-        pass
+        # pass
+        # 工作目录（输出目录）：优先读环境变量 FILE_MANAGER_WORKSPACE，
+        # 若未设置则回退到 server.py 启动时的当前工作目录 (cwd)。
+        default_workspace = os.environ.get("FILE_MANAGER_WORKSPACE", ".")
+        self.workspace = Path(default_workspace).resolve()
+
+    def _workspace_resolve(self, filePath: str) -> Path:
+        """
+        把传入路径解析为绝对路径：
+          - 若 filePath 是相对路径，则拼接到工作目录下；
+          - 若 filePath 是绝对路径，则直接使用（不受工作目录限制）。
+        """
+        p = Path(filePath)
+        if p.is_absolute():
+            return p.resolve()
+        return (self.workspace / p).resolve()
 
     def _safeRead(self, filePath: Path) -> str:
         encodings = ['utf-8', 'latin-1', 'cp1252']
