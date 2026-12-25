@@ -163,10 +163,12 @@ class FileManager:
         try:
             items = []
             for item in sorted(targetPath.iterdir()):
+                stat = item.stat()                       # 一次 stat，复用 size + mtime
                 itemInfo = {
                     "name": item.name,
                     "type": "dir" if item.is_dir() else "file",
                     "size": item.stat().st_size if item.is_file() else 0,
+                    "modified": datetime.fromtimestamp(stat.st_mtime).isoformat(),  # ← 补上
                     "path": str(item)
                 }
                 items.append(itemInfo)
