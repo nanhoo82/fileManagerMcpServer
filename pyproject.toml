@@ -14,8 +14,8 @@ readme = "README.md"
 license = {text = "MIT"}
 
 [project.urls]
-Homepage = "https://02dev.com"
-Repository = "https://github.com/mlnima/fileManagerMcpServer"
+Homepage = "https://xxx.com"
+Repository = "https://github.com/nanhoo82/fileManagerMcpServer"
 
 [build-system]
 requires = ["hatchling"]
